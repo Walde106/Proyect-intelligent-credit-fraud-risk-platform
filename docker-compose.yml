@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:17-bookworm
+    environment:
+      POSTGRES_DB: icfrm
+      POSTGRES_USER: icfrm_admin
+      POSTGRES_PASSWORD: ${ICFRM_POSTGRES_PASSWORD:?Defina ICFRM_POSTGRES_PASSWORD en .env}
+    ports:
+      - "127.0.0.1:${ICFRM_POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "icfrm_admin", "-d", "icfrm"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+
+volumes:
+  postgres_data: {}
