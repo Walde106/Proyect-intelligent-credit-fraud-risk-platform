@@ -1,0 +1,8 @@
+project:
+  name: intelligent-credit-fraud-risk-platform
+  seed: 42
+
+paths:
+  raw: data/raw
+  synthetic: data/synthetic
+  metrics: outputs/metrics
