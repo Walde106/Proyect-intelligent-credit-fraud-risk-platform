@@ -1,7 +1,17 @@
 
 import pandas as pd
+import os
+from pathlib import Path
 
-df = pd.read_csv(r"C:/Users/PC/Desktop 2/PORTFOLIO_RIESGOS/GPT 6.2/Datasets/Créditos/accepted_2007_to_2018Q4.csv")
+carpeta_datasets = os.environ.get("ICFRM_FUENTE")
+if not carpeta_datasets:
+    raise SystemExit("Definí ICFRM_FUENTE con la ruta de la carpeta Datasets.")
+
+archivo_creditos = Path(carpeta_datasets) / "Créditos" / "accepted_2007_to_2018Q4.csv"
+if not archivo_creditos.is_file():
+    raise FileNotFoundError(f"No se encontró el archivo de créditos: {archivo_creditos}")
+
+df = pd.read_csv(archivo_creditos)
 df.info()
 df.describe()
 df.describe().T
