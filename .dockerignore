@@ -1,0 +1,19 @@
+# Incluir solo los archivos que necesita la imagen de pruebas.
+**
+!pyproject.toml
+!requirements-lock.txt
+!src/
+!src/**
+!configs/
+!configs/**
+!scripts/
+!scripts/**
+!tests/
+!tests/**
+
+# Excluir también archivos locales dentro de los directorios incluidos.
+**/.env
+**/.env.*
+**/__pycache__
+**/*.py[cod]
+**/*.egg-info
