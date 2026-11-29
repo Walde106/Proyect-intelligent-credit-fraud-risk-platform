@@ -3,6 +3,7 @@ from pathlib import Path
 import pandas as pd
 
 from data.ingestion import abrir_csv_verificado
+from data.sample_manifest import construir_manifiesto, guardar_manifiesto
 from data.validation import conciliar_filas
 
 raiz_proyecto = Path(__file__).resolve().parents[1]
@@ -380,6 +381,15 @@ control = (
 control["castigos_pct"] = (100 * control["castigos"] / control["prestamos"]).round(2)
 
 print(control.to_string())
+
+registro_muestra = construir_manifiesto(particiones, manifiesto)
+nombre_muestra = "003-muestra-lendingclub-2010-2012.json"
+guardar_manifiesto(
+    registro_muestra,
+    raiz_proyecto / "data/processed" / nombre_muestra,
+    raiz_proyecto / "docs/data_dictionary" / nombre_muestra,
+)
+print("SHA-256 de la muestra:", registro_muestra["sha256_muestra"])
 
 # %% Paso 1.17 · Preprocesamiento ajustado en 2010
 

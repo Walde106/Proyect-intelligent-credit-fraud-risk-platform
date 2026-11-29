@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "fuente": {
+    "ruta_relativa": "Créditos/accepted_2007_to_2018Q4.csv",
+    "sha256": "3eae03c28fd9d2e8a076ebeb73507e8d4d0f44d90500decdb0936e0933d1f36a"
+  },
+  "campos": [
+    "id",
+    "anio_fondeo",
+    "castigado",
+    "uso"
+  ],
+  "codificacion": "Arrays JSON compactos en UTF-8, un LF por fila, orden por ID textual.",
+  "sha256_muestra": "c658097498d4e80e0de0bc3c3353e73af447609bfcc59be11786825126e4b0b0",
+  "prestamos": 87625,
+  "castigos": 13698,
+  "cohortes": [
+    {
+      "anio_fondeo": 2010,
+      "uso": "desarrollo",
+      "prestamos": 12537,
+      "castigos": 1757
+    },
+    {
+      "anio_fondeo": 2011,
+      "uso": "validacion",
+      "prestamos": 21721,
+      "castigos": 3297
+    },
+    {
+      "anio_fondeo": 2012,
+      "uso": "evaluacion_retrospectiva",
+      "prestamos": 53367,
+      "castigos": 8644
+    }
+  ]
+}
