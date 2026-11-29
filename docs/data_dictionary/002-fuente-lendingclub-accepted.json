@@ -1,0 +1,34 @@
+{
+  "fuente": "LendingClub",
+  "descripcion": "Extracto de préstamos aceptados con fondeos entre junio de 2007 y diciembre de 2018.",
+  "archivo": {
+    "variable_directorio": "ICFRM_FUENTE",
+    "ruta_relativa": "Créditos/accepted_2007_to_2018Q4.csv",
+    "formato": "CSV sin comprimir",
+    "bytes": 1675133810,
+    "sha256": "3eae03c28fd9d2e8a076ebeb73507e8d4d0f44d90500decdb0936e0933d1f36a"
+  },
+  "medicion": {
+    "fecha_registro": "2026-11-29",
+    "metodo": "Tamaño del archivo en bytes obtenido con CMD y SHA-256 calculado con CertUtil en Windows."
+  },
+  "procedencia": {
+    "url_de_descarga": null,
+    "version_del_distribuidor": null,
+    "fecha_de_descarga": null,
+    "licencia_del_extracto": null,
+    "fecha_de_corte_de_los_estados": null,
+    "nota": "Los campos nulos están pendientes de acreditación. El período de fondeo del nombre del archivo no establece cuándo se observaron los estados de los préstamos."
+  },
+  "controles_de_auditoria": {
+    "columnas": 151,
+    "filas_de_datos_leidas": 2260701,
+    "prestamos_con_id_numerico_unico": 2260668,
+    "filas_administrativas": 33,
+    "documento": "docs/decisions/002-auditoria-lendingclub.md"
+  },
+  "lector": {
+    "ruta": "scripts/FASE_1.py",
+    "commit_que_introduce_la_ruta_configurable": "619b637"
+  }
+}
