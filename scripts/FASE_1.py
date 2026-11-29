@@ -3,21 +3,26 @@ from pathlib import Path
 import pandas as pd
 
 from data.ingestion import abrir_csv_verificado
+from data.validation import conciliar_filas
 
 raiz_proyecto = Path(__file__).resolve().parents[1]
 manifiesto = raiz_proyecto / "docs/data_dictionary/002-fuente-lendingclub-accepted.json"
 with abrir_csv_verificado(manifiesto) as archivo_creditos:
     print("Fuente verificada (tamaño y SHA-256).")
-    df = pd.read_csv(archivo_creditos)
+    df = pd.read_csv(archivo_creditos, dtype={"id": "string"})
+
+ids, id_numerico = conciliar_filas(df, manifiesto)
+cantidad_prestamos = int(id_numerico.sum())
+print(
+    f"Conciliación verificada: {len(df)} filas = {cantidad_prestamos} préstamos"
+    f" + {len(df) - cantidad_prestamos} filas administrativas."
+)
 
 df.info()
 df.describe()
 df.describe().T
 
 #%%
-ids = df["id"].astype("string").str.strip()
-id_numerico = ids.str.fullmatch(r"[0-9]+", na=False)
-
 print(pd.crosstab(
     id_numerico.rename("ID con formato numérico"),
     df["loan_amnt"].isna().rename("Monto ausente"),
