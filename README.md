@@ -4,7 +4,7 @@ Proyecto de gestión de riesgos financieros orientado a estimar riesgo de crédi
 
 ## Estado del proyecto
 
-En esta versión se verificaron la instalación reproducible en Windows, la conexión desde Python a PostgreSQL y la ejecución de la prueba de configuración y de Ruff en un contenedor Linux. El siguiente hito analítico es definir la unidad de observación, el evento de incumplimiento y el horizonte de predicción de la cartera de crédito.
+En esta versión se verificaron la instalación reproducible en Windows, la conexión desde Python a PostgreSQL y la ejecución de la prueba de configuración y de Ruff en un contenedor Linux. El análisis de LendingClub estima el castigo durante la vida observada de un préstamo. La regresión logística se ajustó con la cohorte 2010, se seleccionó en 2011 y se evaluó retrospectivamente en 2012.
 
 ## Reproducir la instalación en Windows
 
@@ -79,6 +79,25 @@ docker run --rm icfrm-tests:0.1.0 python -m ruff check .
 En la versión 0.1.0, los resultados esperados son `1 passed` y `All checks passed!`. La prueba comprueba que el YAML se lee correctamente y que el nombre del proyecto, la semilla y las rutas coinciden con los valores acordados. Puede ejecutarse con PostgreSQL detenido. La conexión a la base se comprueba en el paso 3.
 
 El Dockerfile parte de una imagen de Python 3.11 sobre Debian y usa las versiones de `requirements-lock.txt` como restricciones al resolver las dependencias de desarrollo en Linux. Reconstruí la imagen después de modificar el código o las pruebas para que la siguiente ejecución incluya los cambios.
+
+## Reproducir el análisis de crédito de LendingClub
+
+El script lee el extracto de préstamos aceptados desde una carpeta externa al repositorio. Para la ejecución desde CMD, definí `ICFRM_FUENTE` con la ruta de la carpeta que contiene la subcarpeta `Créditos`. El script busca el archivo `Créditos\accepted_2007_to_2018Q4.csv` dentro de esa ruta. Conservá la tilde de `Créditos` y usá el CSV descomprimido.
+
+Desde la raíz del repositorio, reemplazá la carpeta de ejemplo por la de tu equipo y ejecutá las dos líneas en la misma ventana de CMD. El comando usa el entorno creado en el paso 1.
+
+```bat
+set "ICFRM_FUENTE=D:\Datos\Datasets"
+.venv\Scripts\python.exe scripts\FASE_1.py
+```
+
+Para repetir la verificación con el segundo entorno ya preparado, usá, en la misma ventana:
+
+```bat
+.venv-repro\Scripts\python.exe scripts\FASE_1.py
+```
+
+La salida de referencia en 2012 comprende 53.367 préstamos y 8.644 castigos. El AUC-ROC fue 0,6528 y el Brier fue 0,1303. En los 42 préstamos con la categoría de vivienda `NONE`, nueva respecto de 2010, todos los indicadores de vivienda quedaron en cero. Las métricas por cohorte y por banda están en la [ficha del modelo](docs/model_cards/001-logistica-castigo-lendingclub.md).
 
 ## Archivos de referencia
 

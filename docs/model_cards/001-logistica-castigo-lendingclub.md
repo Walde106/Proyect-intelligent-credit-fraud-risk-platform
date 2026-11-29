@@ -69,4 +69,14 @@ Los cortes se estimaron sobre las probabilidades del conjunto de desarrollo. Las
 
 La corrida posterior al cambio de pandas reprodujo las dimensiones, los conteos, las diez bandas y las métricas a la precisión publicada. En Spyder se compararon los indicadores de vivienda con los valores de home_ownership para los 53.367 préstamos de 2012, manteniendo el índice de cada fila. En los 53.325 préstamos con un nivel conocido se activó el indicador correspondiente. Los 42 casos con valor literal NONE eran nuevos respecto de 2010 y todos sus indicadores del bloque de vivienda quedaron en cero, conforme a la regla de transformación. El control se completó sobre la misma cohorte y el modelo ya evaluado. La igualdad histórica de todas las probabilidades individuales requeriría disponer de la salida individual anterior al cambio.
 
+### Ejecución desde CMD en Windows
+
+Con las dependencias registradas en el commit `1dcd65f`, la copia versionada del script se ejecutó desde la raíz del repositorio en un proceso de Python iniciado desde CMD:
+
+```bat
+.venv-repro\Scripts\python.exe scripts\FASE_1.py
+```
+
+En el mismo equipo y con el mismo extracto, la ejecución reprodujo las siete métricas publicadas de 2012 y los conteos y tasas de sus diez bandas, a la precisión mostrada en consola. AUC-ROC fue 0,6528 y Brier fue 0,1303. El control de vivienda se completó para los 53.367 préstamos, incluidos los 42 registros NONE. Esta verificación cubre la reconstrucción del análisis en un proceso nuevo, independiente de las variables en memoria de Spyder.
+
 La especificación queda documentada como referencia para comparaciones posteriores. La evaluación de 2012 ya fue consultada. Una versión recalibrada a partir de sus resultados requiere una muestra independiente para evaluar su generalización.
