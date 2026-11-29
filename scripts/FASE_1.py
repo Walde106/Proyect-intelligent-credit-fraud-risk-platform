@@ -1,17 +1,15 @@
-
-import pandas as pd
-import os
 from pathlib import Path
 
-carpeta_datasets = os.environ.get("ICFRM_FUENTE")
-if not carpeta_datasets:
-    raise SystemExit("Definí ICFRM_FUENTE con la ruta de la carpeta Datasets.")
+import pandas as pd
 
-archivo_creditos = Path(carpeta_datasets) / "Créditos" / "accepted_2007_to_2018Q4.csv"
-if not archivo_creditos.is_file():
-    raise FileNotFoundError(f"No se encontró el archivo de créditos: {archivo_creditos}")
+from data.ingestion import abrir_csv_verificado
 
-df = pd.read_csv(archivo_creditos)
+raiz_proyecto = Path(__file__).resolve().parents[1]
+manifiesto = raiz_proyecto / "docs/data_dictionary/002-fuente-lendingclub-accepted.json"
+with abrir_csv_verificado(manifiesto) as archivo_creditos:
+    print("Fuente verificada (tamaño y SHA-256).")
+    df = pd.read_csv(archivo_creditos)
+
 df.info()
 df.describe()
 df.describe().T
