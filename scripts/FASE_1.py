@@ -2,6 +2,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from credit_risk.target import ETIQUETAS, etiquetar
 from data.ingestion import abrir_csv_verificado
 from data.sample_manifest import construir_manifiesto, guardar_manifiesto
 from data.validation import conciliar_filas
@@ -85,12 +86,7 @@ resumen["current_pct"] = (
 print(resumen.to_string())
 
 #%%
-estados_con_desenlace = {
-    "Fully Paid",
-    "Charged Off",
-    "Does not meet the credit policy. Status:Fully Paid",
-    "Does not meet the credit policy. Status:Charged Off",
-}
+estados_con_desenlace = set(ETIQUETAS)
 
 plazo = (
     df.loc[id_numerico, "term"]
@@ -127,14 +123,7 @@ muestra = auditoria.loc[
 
 estado = estados.loc[muestra.index]
 
-mapa_castigo = {
-    "Fully Paid": 0,
-    "Charged Off": 1,
-    "Does not meet the credit policy. Status:Fully Paid": 0,
-    "Does not meet the credit policy. Status:Charged Off": 1,
-}
-
-muestra["castigado"] = estado.map(mapa_castigo)
+muestra["castigado"], estados_para_revision = etiquetar(estado)
 assert len(muestra) == 87_625
 assert muestra["castigado"].notna().all()
 
