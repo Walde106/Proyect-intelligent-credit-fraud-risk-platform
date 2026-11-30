@@ -9,7 +9,8 @@ numérica del ejemplo con semilla fija.
 
 from argparse import ArgumentParser
 
-from portfolio_risk.monte_carlo import Exposicion, simular_perdidas
+from portfolio_risk.informe_cartera import CARTERA_DEMO, SEGMENTOS_DEMO, aportes_segmentos
+from portfolio_risk.monte_carlo import simular_perdidas
 from portfolio_risk.stress_testing import evaluar_estres
 from portfolio_risk.var_es import medir_cola
 
@@ -20,12 +21,9 @@ def main() -> int:
     parser.add_argument(
         "--estres", action="store_true", help="Comparar cuatro shocks y su efecto conjunto"
     )
+    parser.add_argument("--segmentos", action="store_true", help="Atribuir la cola por PD al corte")
     opciones = parser.parse_args()
-    cartera = (
-        Exposicion("A", pd_12m=0.02, ead=10_000, lgd=0.40, rho=0.20),
-        Exposicion("B", pd_12m=0.05, ead=8_000, lgd=0.50, rho=0.20),
-        Exposicion("C", pd_12m=0.10, ead=5_000, lgd=0.60, rho=0.20),
-    )
+    cartera = CARTERA_DEMO
     print("Cartera sintética | USD | 12 meses | N=100000 | semilla=42 | lote=4096")
     print("Modelo         EL teórica      Media      Error   Desv. pérdida   EE media")
     filas_cola = []
@@ -75,6 +73,14 @@ def main() -> int:
                 f"{fila.escenario:<15} {fila.ead_total:8.0f} {fila.hhi_ead:8.4f}"
                 f" {fila.el_analitica:10.2f} {fila.cola.var:9.2f}"
                 f" {fila.cola.es:10.2f} {fila.cola.capital_economico:11.2f}"
+            )
+    if opciones.segmentos:
+        print("Aportes a la cola de cartera | factor común | confianza 99 % | USD")
+        print("Segmento                   EAD        EL       Media    Aporte al ES")
+        for fila in aportes_segmentos(cartera, SEGMENTOS_DEMO):
+            print(
+                f"{fila.segmento:<21} {fila.ead:8.0f} {fila.el_analitica:9.2f}"
+                f" {fila.media_simulada:11.2f} {fila.aporte_es:14.2f}"
             )
     return 0 if correcto else 1
 
