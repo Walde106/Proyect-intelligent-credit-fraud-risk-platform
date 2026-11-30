@@ -12,6 +12,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import OneHotEncoder
 from xgboost import XGBClassifier
 
+from credit_risk.explain import explicar_validacion
 from credit_risk.features import CAMPOS, CATEGORICAS, NUMERICAS
 from credit_risk.pd_model import predecir
 from credit_risk.sample import cargar_muestra
@@ -80,6 +81,7 @@ def main():
         n_estimators=150, learning_rate=0.04,
     ), indent=2), encoding="utf-8")
     print(resumen.round(4).to_string(index=False))
+    explicar_validacion(modelo, x, val, salida, ref["sha256_muestra"])
 
 
 if __name__ == "__main__":

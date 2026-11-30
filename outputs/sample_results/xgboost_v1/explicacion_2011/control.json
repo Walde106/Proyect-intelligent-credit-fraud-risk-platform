@@ -1,0 +1,10 @@
+{
+  "anio": 2011,
+  "prestamos": 1000,
+  "semilla": 42,
+  "sha256_ids": "836baeca5768eaeac7b22b206596aa3b46c3b039d55d7cce5cfee1b1c9e7aeec",
+  "sha256_muestra_completa": "c658097498d4e80e0de0bc3c3353e73af447609bfcc59be11786825126e4b0b0",
+  "escala": "log_odds_castigo",
+  "error_max_margen": 2.3511674953624606e-06,
+  "error_max_probabilidad": 1.9975753745571367e-07
+}
