@@ -1,0 +1,9 @@
+{
+  "sha256_muestra": "c658097498d4e80e0de0bc3c3353e73af447609bfcc59be11786825126e4b0b0",
+  "xgboost": "3.2.0",
+  "sklearn": "1.9.1",
+  "semilla": 42,
+  "profundidad": 3,
+  "n_estimators": 150,
+  "learning_rate": 0.04
+}
