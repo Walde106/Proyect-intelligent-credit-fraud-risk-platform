@@ -15,9 +15,10 @@ def cargar_muestra(raiz, campos_adicionales=()):
     por_anio = {2010: "desarrollo", 2011: "validacion", 2012: "evaluacion_retrospectiva"}
     lotes = []
     columnas = list(dict.fromkeys(["id", "issue_d", "loan_status", *CAMPOS, *campos_adicionales]))
+    tipos = {c: "string" for c in ("id", "recoveries", "collection_recovery_fee") if c in columnas}
     with abrir_csv_verificado(fuente) as archivo:
         for lote in pd.read_csv(archivo, usecols=columnas,
-                                dtype={"id": "string"}, chunksize=100_000):
+                                dtype=tipos, chunksize=100_000):
             fechas = pd.to_datetime(lote["issue_d"], format="%b-%Y", errors="coerce")
             seleccion = fechas.dt.year.isin(por_anio)
             parte = lote.loc[seleccion].copy()
