@@ -10,12 +10,16 @@ numérica del ejemplo con semilla fija.
 from argparse import ArgumentParser
 
 from portfolio_risk.monte_carlo import Exposicion, simular_perdidas
+from portfolio_risk.stress_testing import evaluar_estres
 from portfolio_risk.var_es import medir_cola
 
 
 def main() -> int:
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--estabilidad", action="store_true", help="Comparar semillas y tamaños")
+    parser.add_argument(
+        "--estres", action="store_true", help="Comparar cuatro shocks y su efecto conjunto"
+    )
     opciones = parser.parse_args()
     cartera = (
         Exposicion("A", pd_12m=0.02, ead=10_000, lgd=0.40, rho=0.20),
@@ -63,6 +67,15 @@ def main() -> int:
                     f"{etiqueta:<14} {n:6} {min(valores_var):11.2f} {max(valores_var):11.2f}"
                     f" {min(valores_es):11.2f} {max(valores_es):11.2f}"
                 )
+    if opciones.estres:
+        print("Estrés a 12 meses | factor común | confianza 99 % | USD")
+        print("Escenario            EAD      HHI         EL       VaR         ES     Capital")
+        for fila in evaluar_estres(cartera):
+            print(
+                f"{fila.escenario:<15} {fila.ead_total:8.0f} {fila.hhi_ead:8.4f}"
+                f" {fila.el_analitica:10.2f} {fila.cola.var:9.2f}"
+                f" {fila.cola.es:10.2f} {fila.cola.capital_economico:11.2f}"
+            )
     return 0 if correcto else 1
 
 
