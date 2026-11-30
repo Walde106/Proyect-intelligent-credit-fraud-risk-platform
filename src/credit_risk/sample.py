@@ -8,14 +8,15 @@ from data.ingestion import abrir_csv_verificado
 from data.sample_manifest import construir_manifiesto
 
 
-def cargar_muestra(raiz):
+def cargar_muestra(raiz, campos_adicionales=()):
     docs = raiz / "docs/data_dictionary"
     fuente = docs / "002-fuente-lendingclub-accepted.json"
     ref = json.loads((docs / "003-muestra-lendingclub-2010-2012.json").read_bytes())
     por_anio = {2010: "desarrollo", 2011: "validacion", 2012: "evaluacion_retrospectiva"}
     lotes = []
+    columnas = list(dict.fromkeys(["id", "issue_d", "loan_status", *CAMPOS, *campos_adicionales]))
     with abrir_csv_verificado(fuente) as archivo:
-        for lote in pd.read_csv(archivo, usecols=["id", "issue_d", "loan_status", *CAMPOS],
+        for lote in pd.read_csv(archivo, usecols=columnas,
                                 dtype={"id": "string"}, chunksize=100_000):
             fechas = pd.to_datetime(lote["issue_d"], format="%b-%Y", errors="coerce")
             seleccion = fechas.dt.year.isin(por_anio)
