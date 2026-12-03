@@ -1,0 +1,102 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "00000000020000000001",
+  "position": {
+    "x": 16,
+    "y": 16,
+    "z": 1,
+    "height": 490,
+    "width": 720,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cierre"
+                    }
+                  },
+                  "Property": "Etapa al cierre"
+                }
+              },
+              "queryRef": "Cierre.Etapa al cierre",
+              "nativeQueryRef": "Etapa al cierre",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Cierre"
+                        }
+                      },
+                      "Property": "Iniciales USD"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Cierre.Iniciales USD)",
+              "nativeQueryRef": "Iniciales USD"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Cierre"
+                        }
+                      },
+                      "Property": "Finales USD"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Cierre.Finales USD)",
+              "nativeQueryRef": "Finales USD"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Previsión por etapa y pesos de escenarios · USD'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

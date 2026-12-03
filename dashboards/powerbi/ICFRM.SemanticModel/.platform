@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "ICFRM"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7d046758-1a02-42c7-8e3d-66322eed93ff"
+  }
+}

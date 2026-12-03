@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "ICFRM"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "dcaffe67-e0a2-412d-9078-4515c0af5085"
+  }
+}

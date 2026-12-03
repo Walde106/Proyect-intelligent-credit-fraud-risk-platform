@@ -1,0 +1,101 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "00000000010000000002",
+  "position": {
+    "x": 708,
+    "y": 16,
+    "z": 2,
+    "height": 350,
+    "width": 555,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Modelos"
+                    }
+                  },
+                  "Property": "Modelo"
+                }
+              },
+              "queryRef": "Modelos.Modelo",
+              "nativeQueryRef": "Modelo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Modelos"
+                    }
+                  },
+                  "Property": "AUC"
+                }
+              },
+              "queryRef": "Modelos.AUC",
+              "nativeQueryRef": "AUC"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Modelos"
+                    }
+                  },
+                  "Property": "Brier"
+                }
+              },
+              "queryRef": "Modelos.Brier",
+              "nativeQueryRef": "Brier"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Modelos"
+                    }
+                  },
+                  "Property": "Log loss"
+                }
+              },
+              "queryRef": "Modelos.Log loss",
+              "nativeQueryRef": "Log loss"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Validación retrospectiva · cohorte 2012'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

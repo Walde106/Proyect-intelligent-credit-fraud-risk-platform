@@ -1,0 +1,309 @@
+{
+  "compatibilityLevel": 1606,
+  "model": {
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"Credito\",\"Modelos\",\"Cierre\",\"FichaCredito\",\"FichaCierre\"]"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DevMode\"]"
+      }
+    ],
+    "culture": "es-AR",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "es-ES",
+    "tables": [
+      {
+        "name": "Credito",
+        "columns": [
+          {
+            "name": "Plazo",
+            "dataType": "string",
+            "lineageTag": "8dc7d6e4-f298-42e7-a7f7-afde64c72d05",
+            "sourceColumn": "Plazo",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Préstamos",
+            "dataType": "int64",
+            "lineageTag": "baf66a44-394f-4341-8f09-614eaba2298b",
+            "sourceColumn": "Préstamos",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Estimado",
+            "dataType": "double",
+            "formatString": "0.00%",
+            "lineageTag": "2e941002-041b-44ce-b703-87df782515ef",
+            "sourceColumn": "Estimado",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Observado",
+            "dataType": "double",
+            "formatString": "0.00%",
+            "lineageTag": "cfef0e19-7a83-4c1a-b239-87592f2f210e",
+            "sourceColumn": "Observado",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Brecha pp",
+            "dataType": "double",
+            "formatString": "0.00",
+            "lineageTag": "211640b8-18e7-48a5-97e8-4b163ff4888f",
+            "sourceColumn": "Brecha pp",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Selección simulada",
+            "dataType": "double",
+            "formatString": "0.00%",
+            "lineageTag": "f2cfb5e9-dad5-4409-969b-e4f61ee9b4ed",
+            "sourceColumn": "Selección simulada",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "372cbc8f-4277-4274-bb27-e1bbe74da437",
+        "partitions": [
+          {
+            "name": "Credito",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Datos = Json.Document(Binary.FromText(\"W3siUGxhem8iOiAiMzYgbW9udGhzIiwgIlByw6lzdGFtb3MiOiA0MzQ3MCwgIkVzdGltYWRvIjogMC4xMjU1ODY5NzkxOTAyMTU3MiwgIk9ic2VydmFkbyI6IDAuMTM1Nzk0ODAxMDEyMTkyMzIsICJCcmVjaGEgcHAiOiAtMS4wMjA3ODIxODIxOTc2NTkzLCAiU2VsZWNjacOzbiBzaW11bGFkYSI6IDAuNzI5NDIyNTkwMjkyMTU1NX0sIHsiUGxhem8iOiAiNjAgbW9udGhzIiwgIlByw6lzdGFtb3MiOiA5ODk3LCAiRXN0aW1hZG8iOiAwLjIzOTA3MTE3OTUxNjkzMTU4LCAiT2JzZXJ2YWRvIjogMC4yNzY5NTI2MTE5MDI1OTY3MywgIkJyZWNoYSBwcCI6IC0zLjc4ODE0MzIzODU2NjUxNCwgIlNlbGVjY2nDs24gc2ltdWxhZGEiOiAwLjEzNDU4NjIzODI1NDAxNjM2fV0=\", BinaryEncoding.Base64)),",
+                "    Tabla = Table.FromRecords(Datos),",
+                "    Tipos = Table.TransformColumnTypes(Tabla, {{\"Plazo\", type text}, {\"Préstamos\", Int64.Type}, {\"Estimado\", type number}, {\"Observado\", type number}, {\"Brecha pp\", type number}, {\"Selección simulada\", type number}}, \"en-US\")",
+                "in",
+                "    Tipos"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Modelos",
+        "columns": [
+          {
+            "name": "Modelo",
+            "dataType": "string",
+            "lineageTag": "0db9e85b-4cc0-4d7c-be58-da6a4e5c0e47",
+            "sourceColumn": "Modelo",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "AUC",
+            "dataType": "double",
+            "formatString": "0.000000",
+            "lineageTag": "2298840d-b720-422a-aa56-f54f98988993",
+            "sourceColumn": "AUC",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Brier",
+            "dataType": "double",
+            "formatString": "0.000000",
+            "lineageTag": "5510657c-847a-407e-b19c-b326d648603c",
+            "sourceColumn": "Brier",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Log loss",
+            "dataType": "double",
+            "formatString": "0.000000",
+            "lineageTag": "eccd8d00-e8fd-41e1-a74a-71e4ab7520ed",
+            "sourceColumn": "Log loss",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "f0315ae6-cd9d-4e4f-81a0-6cebc73cc80e",
+        "partitions": [
+          {
+            "name": "Modelos",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Datos = Json.Document(Binary.FromText(\"W3siTW9kZWxvIjogInNjb3JlY2FyZCIsICJBVUMiOiAwLjY1MTQ5NTg3NjE1Nzk1NywgIkJyaWVyIjogMC4xMzA5MDc5MTM4MzYwMDcwOCwgIkxvZyBsb3NzIjogMC40MjQ5OTI2Mjk2NDQ2MDk2NX0sIHsiTW9kZWxvIjogInhnYm9vc3QiLCAiQVVDIjogMC42NTczMzY0ODE1MjQzMDQ2LCAiQnJpZXIiOiAwLjEzMDExOTgxMjYxODIzOTI0LCAiTG9nIGxvc3MiOiAwLjQyMjUwOTUzNDcxOTI4OTY1fV0=\", BinaryEncoding.Base64)),",
+                "    Tabla = Table.FromRecords(Datos),",
+                "    Tipos = Table.TransformColumnTypes(Tabla, {{\"Modelo\", type text}, {\"AUC\", type number}, {\"Brier\", type number}, {\"Log loss\", type number}}, \"en-US\")",
+                "in",
+                "    Tipos"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Cierre",
+        "columns": [
+          {
+            "name": "Etapa al cierre",
+            "dataType": "string",
+            "lineageTag": "956afb42-0e59-4e27-9647-7a1cc552b53c",
+            "sourceColumn": "Etapa al cierre",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Iniciales USD",
+            "dataType": "double",
+            "formatString": "0.00",
+            "lineageTag": "aec7874e-daf8-44e6-bec4-be56b8c16f6b",
+            "sourceColumn": "Iniciales USD",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Finales USD",
+            "dataType": "double",
+            "formatString": "0.00",
+            "lineageTag": "d07d5ed6-c731-4254-9256-8602f83689f2",
+            "sourceColumn": "Finales USD",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "12deafd7-9060-4a0b-821d-4f241cac3b7a",
+        "partitions": [
+          {
+            "name": "Cierre",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Datos = Json.Document(Binary.FromText(\"W3siRXRhcGEgYWwgY2llcnJlIjogIkV0YXBhIDEiLCAiSW5pY2lhbGVzIFVTRCI6IDE4LjU4LCAiRmluYWxlcyBVU0QiOiAxOS40OX0sIHsiRXRhcGEgYWwgY2llcnJlIjogIkV0YXBhIDIiLCAiSW5pY2lhbGVzIFVTRCI6IDQ3LjIsICJGaW5hbGVzIFVTRCI6IDQ5LjQ3fSwgeyJFdGFwYSBhbCBjaWVycmUiOiAiRXRhcGEgMyIsICJJbmljaWFsZXMgVVNEIjogNDAwLjAsICJGaW5hbGVzIFVTRCI6IDQyMC4wfV0=\", BinaryEncoding.Base64)),",
+                "    Tabla = Table.FromRecords(Datos),",
+                "    Tipos = Table.TransformColumnTypes(Tabla, {{\"Etapa al cierre\", type text}, {\"Iniciales USD\", type number}, {\"Finales USD\", type number}}, \"en-US\")",
+                "in",
+                "    Tipos"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "FichaCredito",
+        "columns": [
+          {
+            "name": "Cohorte",
+            "dataType": "string",
+            "lineageTag": "d3f2f6a9-785c-4937-a201-47be5987c2ea",
+            "sourceColumn": "Cohorte",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Decisión",
+            "dataType": "string",
+            "lineageTag": "bb6903ee-379c-4335-8bfb-185d2eb00c2d",
+            "sourceColumn": "Decisión",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Origen",
+            "dataType": "string",
+            "lineageTag": "4062dec7-faa6-4b77-9994-c4b744e0fec9",
+            "sourceColumn": "Origen",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Registro SHA256",
+            "dataType": "string",
+            "lineageTag": "fb9745d6-bd17-40e6-b78c-48150a6aebb4",
+            "sourceColumn": "Registro SHA256",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "1e92245a-ce41-443b-b107-068e644b361c",
+        "partitions": [
+          {
+            "name": "FichaCredito",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Datos = Json.Document(Binary.FromText(\"W3siQ29ob3J0ZSI6ICJPcmlnaW5hY2nDs24gMjAxMjsgZGVzZW5sYWNlcyBmaW5hbGVzIGRlbCBleHRyYWN0byIsICJEZWNpc2nDs24iOiAiMjAyNi0xMS0zMCIsICJPcmlnZW4iOiAiTGVuZGluZ0NsdWIgwrcgcmV0cm9zcGVjdGl2byIsICJSZWdpc3RybyBTSEEyNTYiOiAiYjlhZjFmNzgwZTExNzllNWI5MDAzZGVhNDg3ZTdiZWUxYmI4NjM4MDQzNjlhZTA4ODU4OGY2ZGUyY2RkNjI0NSJ9XQ==\", BinaryEncoding.Base64)),",
+                "    Tabla = Table.FromRecords(Datos),",
+                "    Tipos = Table.TransformColumnTypes(Tabla, {{\"Cohorte\", type text}, {\"Decisión\", type text}, {\"Origen\", type text}, {\"Registro SHA256\", type text}}, \"en-US\")",
+                "in",
+                "    Tipos"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "FichaCierre",
+        "columns": [
+          {
+            "name": "Corte",
+            "dataType": "string",
+            "lineageTag": "1e1de1e0-91c9-4341-9320-ed46613f83eb",
+            "sourceColumn": "Corte",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Moneda",
+            "dataType": "string",
+            "lineageTag": "17619796-1f63-46a8-a249-5f0e78c54cd7",
+            "sourceColumn": "Moneda",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Tipo",
+            "dataType": "string",
+            "lineageTag": "6ee4adc8-2cbe-41ee-8024-20c1d47184cb",
+            "sourceColumn": "Tipo",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Pesos iniciales F/B/A",
+            "dataType": "string",
+            "lineageTag": "91b85555-f107-4146-98e4-b7a2b4105bf1",
+            "sourceColumn": "Pesos iniciales F/B/A",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Pesos finales F/B/A",
+            "dataType": "string",
+            "lineageTag": "4d4c21e8-5da7-4158-954c-4188653ffc86",
+            "sourceColumn": "Pesos finales F/B/A",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Origen",
+            "dataType": "string",
+            "lineageTag": "73fef1a7-26af-4431-b243-1ebcd2eaffca",
+            "sourceColumn": "Origen",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "9c3cc34a-5597-45e5-a993-77f3bdf82118",
+        "partitions": [
+          {
+            "name": "FichaCierre",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Datos = Json.Document(Binary.FromText(\"W3siQ29ydGUiOiAiMjAyNS0xMi0zMSIsICJNb25lZGEiOiAiVVNEIiwgIlRpcG8iOiAiU2ltdWxhY2nDs24gc2ludMOpdGljYSIsICJQZXNvcyBpbmljaWFsZXMgRi9CL0EiOiAiMCAvIDEwMCAvIDAgJSIsICJQZXNvcyBmaW5hbGVzIEYvQi9BIjogIjIwIC8gNjAgLyAyMCAlIiwgIk9yaWdlbiI6ICJNZW1vcmlhIElDRlJNIEZhc2UgNSwgwqc1LjcsIHAuIDUgwrcgYWUwMGFiYSJ9XQ==\", BinaryEncoding.Base64)),",
+                "    Tabla = Table.FromRecords(Datos),",
+                "    Tipos = Table.TransformColumnTypes(Tabla, {{\"Corte\", type text}, {\"Moneda\", type text}, {\"Tipo\", type text}, {\"Pesos iniciales F/B/A\", type text}, {\"Pesos finales F/B/A\", type text}, {\"Origen\", type text}}, \"en-US\")",
+                "in",
+                "    Tipos"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

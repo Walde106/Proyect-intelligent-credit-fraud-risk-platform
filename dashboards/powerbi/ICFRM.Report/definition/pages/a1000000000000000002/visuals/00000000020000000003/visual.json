@@ -1,0 +1,129 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "00000000020000000003",
+  "position": {
+    "x": 16,
+    "y": 530,
+    "z": 3,
+    "height": 160,
+    "width": 1248,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FichaCierre"
+                    }
+                  },
+                  "Property": "Corte"
+                }
+              },
+              "queryRef": "FichaCierre.Corte",
+              "nativeQueryRef": "Corte"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FichaCierre"
+                    }
+                  },
+                  "Property": "Moneda"
+                }
+              },
+              "queryRef": "FichaCierre.Moneda",
+              "nativeQueryRef": "Moneda"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FichaCierre"
+                    }
+                  },
+                  "Property": "Tipo"
+                }
+              },
+              "queryRef": "FichaCierre.Tipo",
+              "nativeQueryRef": "Tipo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FichaCierre"
+                    }
+                  },
+                  "Property": "Pesos iniciales F/B/A"
+                }
+              },
+              "queryRef": "FichaCierre.Pesos iniciales F/B/A",
+              "nativeQueryRef": "Pesos iniciales F/B/A"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FichaCierre"
+                    }
+                  },
+                  "Property": "Pesos finales F/B/A"
+                }
+              },
+              "queryRef": "FichaCierre.Pesos finales F/B/A",
+              "nativeQueryRef": "Pesos finales F/B/A"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FichaCierre"
+                    }
+                  },
+                  "Property": "Origen"
+                }
+              },
+              "queryRef": "FichaCierre.Origen",
+              "nativeQueryRef": "Origen"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Favorable / base / adverso · procedencia'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

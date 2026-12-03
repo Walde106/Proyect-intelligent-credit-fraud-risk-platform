@@ -1,0 +1,101 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "00000000010000000004",
+  "position": {
+    "x": 16,
+    "y": 542,
+    "z": 4,
+    "height": 160,
+    "width": 1248,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FichaCredito"
+                    }
+                  },
+                  "Property": "Cohorte"
+                }
+              },
+              "queryRef": "FichaCredito.Cohorte",
+              "nativeQueryRef": "Cohorte"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FichaCredito"
+                    }
+                  },
+                  "Property": "Decisión"
+                }
+              },
+              "queryRef": "FichaCredito.Decisión",
+              "nativeQueryRef": "Decisión"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FichaCredito"
+                    }
+                  },
+                  "Property": "Origen"
+                }
+              },
+              "queryRef": "FichaCredito.Origen",
+              "nativeQueryRef": "Origen"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FichaCredito"
+                    }
+                  },
+                  "Property": "Registro SHA256"
+                }
+              },
+              "queryRef": "FichaCredito.Registro SHA256",
+              "nativeQueryRef": "Registro SHA256"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Procedencia y registro'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
