@@ -4,21 +4,25 @@ import psycopg
 from dotenv import dotenv_values
 
 
-def main():
+def conectar():
     root = Path(__file__).resolve().parents[1]
     config = dotenv_values(root / ".env")
     password = config.get("ICFRM_POSTGRES_PASSWORD")
     if not password:
         raise SystemExit("Falta ICFRM_POSTGRES_PASSWORD en el archivo .env del proyecto.")
 
-    with psycopg.connect(
+    return psycopg.connect(
         host="127.0.0.1",
         port=int(config.get("ICFRM_POSTGRES_PORT") or 5432),
         dbname="icfrm",
         user="icfrm_admin",
         password=password,
         connect_timeout=5,
-    ) as connection:
+    )
+
+
+def main():
+    with conectar() as connection:
         row = connection.execute(
             "SELECT current_database(), current_user, 1"
         ).fetchone()
