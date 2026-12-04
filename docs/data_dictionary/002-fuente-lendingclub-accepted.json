@@ -13,13 +13,15 @@
     "metodo": "Tamaño del archivo en bytes obtenido con CMD y SHA-256 calculado con CertUtil en Windows."
   },
   "procedencia": {
-    "url_de_descarga": null,
-    "version_del_distribuidor": null,
-    "fecha_de_descarga": null,
-    "licencia_del_extracto": null,
-    "fecha_de_corte_de_los_estados": null,
-    "nota": "Los campos nulos están pendientes de acreditación. El período de fondeo del nombre del archivo no establece cuándo se observaron los estados de los préstamos."
-  },
+  "url_de_descarga": "https://www.kaggle.com/datasets/wordsforthewise/lending-club",
+  "version_del_distribuidor": null,
+  "fecha_de_descarga": null,
+  "licencia_del_extracto": "CC0-1.0",
+  "url_licencia": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "fecha_consulta_licencia": "2026-12-04",
+  "fecha_de_corte_de_los_estados": null,
+  "nota": "Licencia declarada en la ficha del distribuidor en Kaggle. El SHA-256 del CSV descomprimido desde el ZIP descargado coincidió con archivo.sha256. Los campos nulos siguen pendientes de acreditación. El período de fondeo corresponde a la originación de los préstamos."
+},
   "controles_de_auditoria": {
     "columnas": 151,
     "filas_de_datos_leidas": 2260701,
