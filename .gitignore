@@ -28,3 +28,27 @@ __pycache__/
 /mlruns/
 /mlartifacts/
 *.egg-info/
+
+/.env-repro/
+# o de forma más general:
+/.env-*/
+/outputs/runs/
+/reports/
+
+# Cachés locales de Power BI (aplica a subcarpetas)
+.pbi/
+
+# Salidas generadas localmente
+/outputs/tracking/
+/outputs/validation/
+
+# HTML exportados de notebooks
+/notebooks/*.html
+
+# Contenido ajeno a ICFRM
+/notebooks/ecl-lending-club-main/
+/notebooks/Nubank_eda.ipynb
+/notebooks/Nubank_modelling_novo.ipynb
+/scripts/Consultas_Nubank.py
+
+/scripts/exception.py
